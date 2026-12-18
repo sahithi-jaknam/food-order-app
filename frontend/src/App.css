@@ -40,3 +40,71 @@
 .error {
   color: #c0392b;
 }
+
+/* ----- Category filter buttons (menu page) ----- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter {
+  padding: 6px 14px;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  background: white;
+  cursor: pointer;
+}
+
+.filter.active {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+
+/* ----- Admin page ----- */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.admin-form h2 {
+  margin: 0;
+}
+
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-form label.checkbox {
+  flex-direction: row;
+  align-items: center;
+}
+
+.admin-form input {
+  padding: 6px 8px;
+}
+
+.form-buttons,
+.item-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button.danger {
+  color: #c0392b;
+}

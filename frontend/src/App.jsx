@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import MenuPage from './pages/MenuPage'
+import AdminMenuPage from './pages/AdminMenuPage'
 import CartPage from './pages/CartPage'
 import OrdersPage from './pages/OrdersPage'
 import CartProvider from './context/CartProvider'
@@ -15,6 +16,7 @@ function Nav() {
       <Link to="/">Menu</Link>
       <Link to="/cart">Cart ({totalCount})</Link>
       <Link to="/orders">Orders</Link>
+      <Link to="/admin">Admin</Link>
     </nav>
   )
 }
@@ -31,6 +33,7 @@ function App() {
             <Route path="/" element={<MenuPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/orders" element={<OrdersPage />} />
+            <Route path="/admin" element={<AdminMenuPage />} />
           </Routes>
         </main>
       </BrowserRouter>

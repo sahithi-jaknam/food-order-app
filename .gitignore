@@ -1,0 +1,37 @@
+# ===== Secrets / environment =====
+.env
+.env.*
+!.env.example
+
+# ===== Backend (Java / Maven) =====
+backend/target/
+# Keep the Maven wrapper jar if it is ever downloaded into .mvn
+!backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+hs_err_pid*
+
+# ===== Frontend (Node / Vite) =====
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Logs =====
+logs/
+*.log
+
+# ===== Editors and OS =====
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.swp
+
+# ===== Claude Code local settings =====
+.claude/settings.local.json

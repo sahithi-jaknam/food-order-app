@@ -28,4 +28,6 @@ public class MenuItem {
     private String category; // e.g. "Pizza", "Drinks"
 
     private boolean available; // false = sold out
+
+    private String imageUrl; // optional picture of the item, e.g. "/images/menu/pizza.svg" or a full https:// link
 }

@@ -3,6 +3,7 @@ import MenuPage from './pages/MenuPage'
 import AdminMenuPage from './pages/AdminMenuPage'
 import CartPage from './pages/CartPage'
 import OrdersPage from './pages/OrdersPage'
+import OrderConfirmationPage from './pages/OrderConfirmationPage'
 import CartProvider from './context/CartProvider'
 import { useCart } from './context/CartContext'
 import './App.css'
@@ -33,6 +34,7 @@ function App() {
             <Route path="/" element={<MenuPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/orders" element={<OrdersPage />} />
+            <Route path="/orders/:id" element={<OrderConfirmationPage />} />
             <Route path="/admin" element={<AdminMenuPage />} />
           </Routes>
         </main>

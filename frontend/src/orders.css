@@ -35,16 +35,57 @@
   font-weight: bold;
 }
 
-/* Status badge, with one color per status */
-.status {
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 0.8em;
-  background: #eee;
+.cancel-button {
+  color: #c0392b;
 }
 
-.status-PLACED { background: #dbeafe; }
-.status-PREPARING { background: #fef3c7; }
-.status-OUT_FOR_DELIVERY { background: #e0e7ff; }
-.status-DELIVERED { background: #d1fae5; }
-.status-CANCELLED { background: #fee2e2; }
+/* Status progress: four steps in a row. Done steps are green, the current one is bold. */
+.progress {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  gap: 4px;
+}
+
+.progress-step {
+  flex: 1;
+  text-align: center;
+  font-size: 0.75em;
+  padding: 4px 2px;
+  border-top: 4px solid #ddd; /* the grey bar above each step */
+  color: #999;
+}
+
+.progress-step.done {
+  border-top-color: #27ae60; /* green bar for steps that are done */
+  color: #222;
+}
+
+.progress-step.current {
+  font-weight: bold;
+}
+
+.status-cancelled {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+/* Label / value list on the confirmation page */
+.order-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+}
+
+.order-details dt {
+  color: #777;
+}
+
+.order-details dd {
+  margin: 0;
+}
+
+.order-details .address {
+  white-space: pre-line; /* keep line breaks typed in the address box */
+}

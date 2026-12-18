@@ -32,6 +32,13 @@ public class Order {
 
     private String customerName;
 
+    private String deliveryAddress;
+
+    private String phone;
+
+    @Enumerated(EnumType.STRING) // store as text ("UPI"), not as a number
+    private PaymentMethod paymentMethod;
+
     private double totalAmount; // sum of price * quantity for all items
 
     @Enumerated(EnumType.STRING) // store the status as text ("PLACED"), not as a number

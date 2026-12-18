@@ -63,13 +63,31 @@ button:disabled {
   text-align: right;
 }
 
-.order-form {
+/* Checkout form: one field under the other, each with its label above it */
+.checkout-form {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.order-form input {
-  flex: 1;
+.checkout-form label {
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.checkout-form input,
+.checkout-form textarea,
+.checkout-form select {
   padding: 6px 8px;
+  font: inherit;
+}
+
+.checkout-form button {
+  margin-top: 12px;
+  padding: 8px;
+  font: inherit;
 }

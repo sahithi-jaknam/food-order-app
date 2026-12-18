@@ -18,14 +18,26 @@ public class MenuService {
 
     private final MenuItemRepository menuItemRepository;
 
-    /** Returns every item on the menu. */
-    public List<MenuItem> getAllItems() {
-        return menuItemRepository.findAll();
-    }
+    /**
+     * Returns menu items, optionally filtered.
+     * category: only items in this category, e.g. "Pizza" (null or empty = all categories)
+     * search:   only items whose name contains this text, e.g. "piz" (null or empty = no search)
+     * Both filters can be used together.
+     */
+    public List<MenuItem> getItems(String category, String search) {
+        boolean hasCategory = category != null && !category.isBlank();
+        boolean hasSearch = search != null && !search.isBlank();
 
-    /** Returns only the items in the given category, e.g. "Pizza". */
-    public List<MenuItem> getItemsByCategory(String category) {
-        return menuItemRepository.findByCategoryIgnoreCase(category);
+        if (hasCategory && hasSearch) {
+            return menuItemRepository.findByCategoryIgnoreCaseAndNameContainingIgnoreCase(category, search.trim());
+        }
+        if (hasCategory) {
+            return menuItemRepository.findByCategoryIgnoreCase(category);
+        }
+        if (hasSearch) {
+            return menuItemRepository.findByNameContainingIgnoreCase(search.trim());
+        }
+        return menuItemRepository.findAll();
     }
 
     /** Adds a new item after checking it is valid. */
@@ -43,7 +55,15 @@ public class MenuService {
         existing.setPrice(changes.getPrice());
         existing.setCategory(changes.getCategory());
         existing.setAvailable(changes.isAvailable());
+        existing.setImageUrl(changes.getImageUrl());
         return menuItemRepository.save(existing);
+    }
+
+    /** Flips an item between available and sold out. Fails with 404 if the id does not exist. */
+    public MenuItem toggleAvailability(Long id) {
+        MenuItem item = findOrThrow(id);
+        item.setAvailable(!item.isAvailable());
+        return menuItemRepository.save(item);
     }
 
     /** Deletes an item. Fails with 404 if the id does not exist. */
@@ -73,5 +93,12 @@ public class MenuService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Price must be greater than 0");
         }
         item.setName(item.getName().trim()); // remove extra spaces around the name
+
+        // The image is optional: store an empty or blank URL as "no image" (null)
+        if (item.getImageUrl() == null || item.getImageUrl().isBlank()) {
+            item.setImageUrl(null);
+        } else {
+            item.setImageUrl(item.getImageUrl().trim());
+        }
     }
 }

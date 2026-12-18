@@ -4,13 +4,15 @@ import {
   addMenuItem,
   updateMenuItem,
   deleteMenuItem,
+  toggleAvailability,
   getErrorMessage,
 } from '../api/menuApi'
+import MenuItemImage from '../components/MenuItemImage'
 
 // Empty form values, used for "add new item" and to reset the form
-const EMPTY_FORM = { name: '', price: '', category: '', available: true }
+const EMPTY_FORM = { name: '', price: '', category: '', imageUrl: '', available: true }
 
-// Admin page at /admin: add, edit and delete menu items
+// Admin page at /admin: add, edit and delete menu items, and mark them available or sold out
 function AdminMenuPage() {
   const [items, setItems] = useState([])
   const [form, setForm] = useState(EMPTY_FORM)
@@ -72,9 +74,21 @@ function AdminMenuPage() {
       name: item.name,
       price: String(item.price),
       category: item.category,
+      imageUrl: item.imageUrl ?? '', // items without an image have imageUrl null
       available: item.available,
     })
     setError(null)
+  }
+
+  // Flips an item between available and sold out, then reloads the list
+  async function handleToggle(item) {
+    setError(null)
+    try {
+      await toggleAvailability(item.id)
+      loadItems()
+    } catch (e) {
+      setError(getErrorMessage(e))
+    }
   }
 
   // Clears the form and goes back to "add" mode
@@ -115,6 +129,15 @@ function AdminMenuPage() {
           Category
           <input name="category" value={form.category} onChange={handleChange} placeholder="e.g. Pizza" />
         </label>
+        <label>
+          Image URL (optional)
+          <input
+            name="imageUrl"
+            value={form.imageUrl}
+            onChange={handleChange}
+            placeholder="e.g. /images/menu/coke.svg or https://..."
+          />
+        </label>
         <label className="checkbox">
           <input name="available" type="checkbox" checked={form.available} onChange={handleChange} />
           Available
@@ -130,17 +153,25 @@ function AdminMenuPage() {
         </div>
       </form>
 
-      {/* List of all items, each with Edit and Delete buttons */}
+      {/* List of all items, each with an availability toggle, Edit and Delete buttons */}
       <ul className="menu-list">
         {items.map((item) => (
           <li key={item.id} className="menu-item">
-            <div>
+            <MenuItemImage item={item} />
+            <div className="item-info">
               <strong>{item.name}</strong>
               <span className="category">{item.category}</span>
-              {!item.available && <span className="sold-out">Sold out</span>}
               <div className="price">${item.price.toFixed(2)}</div>
             </div>
             <div className="item-buttons">
+              {/* Shows the current state; clicking it switches to the other one */}
+              <button
+                className={item.available ? 'toggle available' : 'toggle sold-out-toggle'}
+                onClick={() => handleToggle(item)}
+                title="Click to switch between Available and Sold out"
+              >
+                {item.available ? 'Available' : 'Sold out'}
+              </button>
               <button onClick={() => startEdit(item)}>Edit</button>
               <button className="danger" onClick={() => handleDelete(item)}>Delete</button>
             </div>

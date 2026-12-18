@@ -14,6 +14,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   background: white;
   padding: 12px 16px;
   margin-bottom: 8px;
@@ -27,10 +28,49 @@
   font-size: 0.9em;
 }
 
+/* Red "Sold out" badge */
 .sold-out {
   margin-left: 8px;
-  color: #c0392b;
-  font-size: 0.8em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #c0392b;
+  color: white;
+  font-size: 0.75em;
+  font-weight: bold;
+}
+
+/* Item picture: a small square on the left of each row */
+.item-image {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.item-image-empty {
+  background: #eee;
+}
+
+/* The name and category take up the space between the picture and the price */
+.item-info {
+  flex: 1;
+}
+
+/* ----- Search box and sort dropdown (menu page) ----- */
+.menu-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.menu-controls input {
+  flex: 1;
+  padding: 6px 8px;
+}
+
+.menu-controls select {
+  padding: 6px 8px;
 }
 
 .price {
@@ -107,4 +147,24 @@ button {
 
 button.danger {
   color: #c0392b;
+}
+
+/* Available / Sold out toggle on the admin page */
+.toggle {
+  min-width: 84px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.toggle.available {
+  background: #e8f6ec;
+  color: #1e7e34;
+  border-color: #1e7e34;
+}
+
+.toggle.sold-out-toggle {
+  background: #fdecea;
+  color: #c0392b;
+  border-color: #c0392b;
 }

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { getMenu } from '../api/menuApi'
+import AddToCartButton from '../components/AddToCartButton'
 
 // Shows the menu loaded from the backend, with buttons to filter by category
+// and an "Add to cart" button on each item
 function MenuPage() {
   const [items, setItems] = useState([])           // items currently shown
   const [categories, setCategories] = useState([]) // all category names, for the buttons
@@ -65,7 +67,10 @@ function MenuPage() {
                 <span className="category">{item.category}</span>
                 {!item.available && <span className="sold-out">Sold out</span>}
               </div>
-              <span className="price">${item.price.toFixed(2)}</span>
+              <div>
+                <span className="price">${item.price.toFixed(2)}</span>
+                <AddToCartButton item={item} />
+              </div>
             </li>
           ))}
         </ul>
